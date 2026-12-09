@@ -41,6 +41,30 @@ hugo new content posts/drafts/my-post-slug.md
 
 New posts start with `draft = true` (from `archetypes/default.md`).
 
+### Description and summary (the "deck")
+
+Set both in every post's front matter. If you skip them, Hugo uses a truncated chunk of the first ~70 words everywhere.
+
+| Field | Where it shows up |
+|---|---|
+| `description` | Link previews on LinkedIn, Slack, Bluesky, etc. (`og:description`), search results, and as a subtitle under the headline on the post page |
+| `summary` | The teaser on the home page and the posts list |
+
+```toml
+description = "One-sentence deck, under ~160 characters."
+summary = "Teaser for the home page. Can match the description or be a bit longer."
+```
+
+Tip: add `description = ''` and `summary = ''` to `archetypes/default.md` so every new post starts with blank fields as a reminder.
+
+### Link preview image
+
+The site-wide default is `static/images/card.jpg` (set with `images` under `[params]` in `hugo.toml`). A post with a `[cover]` image uses that instead.
+
+- Make cards at **2400 × 1260** (2× the standard 1200 × 630) and export JPEG at quality ~90, so they survive LinkedIn's re-compression.
+- Keep key content near the center; some apps crop to a square.
+- After changing a preview image or description, re-check the URL in [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to clear its cached copy.
+
 ## Previewing locally
 
 ```bash

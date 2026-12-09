@@ -3,11 +3,13 @@ date = '2026-12-09'
 draft = false
 title = "So I'm building a media lab..."
 author = "Tyler Dukes"
+description = "Technology can improve our newsgathering. At the Media Horizons Lab, we're going to explore how — and share what we learn along the way."
+summary = "The goal: help local newsrooms anticipate and actively shape the many possible futures they face as technology shifts under all of us."
 +++
 
 Howdy, I'm Tyler Dukes. After more than a decade as an investigative/data reporter and two years leading a journalism AI team, I switched gears to become a full-time professor in the summer of 2026.
 
-I moved from my native North Carolina to Gainesville, Florida, where I'm now the [Knight Chair in Journalism and Technology at the University of Florida](https://www.jou.ufl.edu/staff/tyler-dukes/).
+I moved from my native North Carolina to Gainesville, Florida, where I'm now the [Knight Chair in Journalism and Technology](https://www.jou.ufl.edu/staff/tyler-dukes/) at the University of Florida.
 
 And I'm building something new: the Media Horizons Lab.
 
