@@ -1,0 +1,7 @@
+baseURL = 'https://mediahorizons.github.io/'
+locale = 'en-us'
+title = 'Media Horizons Lab'
+theme = 'PaperMod'
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
