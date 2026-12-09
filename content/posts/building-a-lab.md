@@ -2,6 +2,7 @@
 date = '2026-12-09'
 draft = false
 title = "So I'm building a media lab..."
+author = "Tyler Dukes"
 +++
 
 Howdy, I'm Tyler Dukes. After more than a decade as an investigative/data reporter and two years leading a journalism AI team, I switched gears to become a full-time professor in the summer of 2026.

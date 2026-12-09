@@ -75,6 +75,71 @@ hugo server
    ```
 5. Watch the **Actions** tab on GitHub. The site updates when the run turns green, usually in a minute or two.
 
+## Images
+
+### Per-post images (preferred): page bundles
+
+Make the post a folder with an `index.md`, and put its images alongside it:
+
+```
+content/posts/drafts/my-post/
+├── index.md
+├── newsroom.jpg
+└── chart.png
+```
+
+Create one with:
+
+```bash
+hugo new content posts/drafts/my-post/index.md
+```
+
+To publish, move the **whole folder** from `drafts/` up to `content/posts/`.
+
+Reference images by filename:
+
+```markdown
+![Students testing a transcription tool in the newsroom](newsroom.jpg)
+```
+
+With a caption (PaperMod's `figure` shortcode):
+
+```markdown
+{{< figure src="newsroom.jpg" alt="Students testing a transcription tool" caption="Photo: Tyler Dukes" align="center" >}}
+```
+
+### Cover image
+
+Shown at the top of the post and on list pages. Put the `[cover]` block **last** in the front matter:
+
+```toml
++++
+title = "My post"
+date = '2026-12-09'
+draft = true
+
+[cover]
+  image = "newsroom.jpg"
+  alt = "Students testing a transcription tool in the newsroom"
+  caption = "Photo: Tyler Dukes"
+  relative = true
++++
+```
+
+`relative = true` means the image is in the post's own folder.
+
+### Site-wide images
+
+Logos, the default link-preview card, etc. go in `static/images/` and are referenced with a leading slash: `/images/logo.png`. Hugo copies these as-is (no resizing).
+
+### Before committing images
+
+- **Resize first:** ~2000 px wide, JPEG or WebP. Everything committed stays in git history forever.
+- **Always write alt text** that describes what's in the image.
+- **Filenames:** lowercase, hyphens, no spaces (`newsroom-demo.jpg`). GitHub's servers are case-sensitive even though macOS isn't, so `Photo.JPG` ≠ `photo.jpg` in production.
+
+More: [Hugo page bundles](https://gohugo.io/content-management/page-bundles/) · [PaperMod features](https://github.com/adityatelange/hugo-PaperMod/wiki/Features)
+
 ## Things to remember
 
 - **Everything committed is public**, including file history. Only commit posts you're ready to publish.
@@ -82,6 +147,64 @@ hugo server
 - **Don't commit `public/`.** It's in `.gitignore`. If it ever shows up in `git status`, something is wrong.
 - **Never edit files inside `themes/PaperMod/`.** Changes there get lost on theme updates. To override a theme template, copy it to the same path under the root `layouts/` folder and edit the copy. Custom CSS goes in `assets/css/extended/`.
 - **Site settings** (title, menus, PaperMod options) live in `hugo.toml`.
+
+## PaperMod settings
+
+Most PaperMod options work at two levels:
+
+- **Site-wide default:** set under `[params]` in `hugo.toml`.
+- **Per post or page:** set in the file's front matter, which overrides the default.
+
+### Handy front matter options
+
+| Option | What it does |
+|---|---|
+| `showtoc = true` | Table of contents built from the post's `##` / `###` headings. Best for long posts. |
+| `tocopen = true` | Start the table of contents expanded. |
+| `hidemeta = true` | Hide date, reading time and author under the title. |
+| `ShowReadingTime` | Show estimated reading time. |
+| `ShowWordCount` | Show word count. |
+| `ShowBreadCrumbs` | Breadcrumb links above the title. |
+| `ShowPostNavLinks` | "Older / newer post" links at the bottom of a post. |
+| `ShowCodeCopyButtons` | Copy button on code blocks. |
+| `disableShare = true` | Hide share buttons on this page. |
+| `description = "..."` | Subtitle under the title; also used by search engines and link previews. |
+| `author = "..."` | Byline (useful for guest or student posts). |
+| `weight = 1` | Pin a post to the top of lists (lower = higher). |
+| `canonicalURL = "..."` | Point to the original when cross-posting something published elsewhere. |
+| `robotsNoIndex = true` | Keep the page out of search engines. |
+| `[cover]` `image`, `alt`, `caption` | Cover image for the post. Always fill in `alt`. |
+
+### Standalone pages (Contact, About, etc.)
+
+Put them at the top level of `content/` (e.g. `content/contact.md`), not in `posts/`, and turn off the blog-style extras:
+
+```toml
++++
+title = "Contact"
+draft = false
+hidemeta = true
+ShowBreadCrumbs = false
+ShowReadingTime = false
+ShowPostNavLinks = false
++++
+```
+
+Add the page to the `[menu]` section in `hugo.toml` so it shows up in the navigation.
+
+### Site-wide only (in `hugo.toml` under `[params]`)
+
+- `defaultTheme = "auto"`: follow the reader's light/dark setting.
+- `ShowFullTextinRSS = true`: full posts in the RSS feed.
+- `DateFormat = "January 2, 2006"`: written using Go's reference date, not `MM/DD/YYYY`.
+- `homeInfoParams` and `socialIcons`: intro text and icon links at the top of the home page.
+- `images = ["images/card.png"]`: default link-preview image (file goes in `static/images/`).
+
+**TOML gotcha:** plain `key = value` settings must stay at the top of `hugo.toml`, above the first `[section]` header. Anything below a header belongs to that section.
+
+To add a field to every new post automatically, put it in `archetypes/default.md`.
+
+**Full list of options:** [PaperMod wiki: Variables](https://github.com/adityatelange/hugo-PaperMod/wiki/Variables) and [Features](https://github.com/adityatelange/hugo-PaperMod/wiki/Features).
 
 ## Updating the theme
 

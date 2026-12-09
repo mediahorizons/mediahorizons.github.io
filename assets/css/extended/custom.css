@@ -1,0 +1,31 @@
+#menu a[href^="https://github.com"] > svg {
+  display: none;
+}
+
+/* About page headshot: float left next to the name */
+.md-content figure.headshot {
+  float: left;
+  margin: 0 1.5rem 1rem 0;
+}
+
+.md-content figure.headshot img {
+  margin: 0;
+  border-radius: 50%;
+}
+
+.md-content figure.headshot + h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  .md-content figure.headshot {
+    float: none;
+    margin: 0 auto 1rem;
+    width: 150px;
+  }
+}
+
+/* Protect additional h2s from the float */
+.md-content h2 {
+  clear: both;
+}
