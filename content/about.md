@@ -6,6 +6,9 @@ hidemeta = true
 ShowBreadCrumbs = false
 ShowReadingTime = false
 ShowPostNavLinks = false
+
+[build]
+  list = 'local'
 +++
 
 The Media Horizons Lab is housed at the University of Florida's [College of Journalism and Communications](https://www.jou.ufl.edu/).
