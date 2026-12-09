@@ -25,6 +25,7 @@ theme = 'PaperMod'
 [params]
   description = "R&D for local newsrooms at the University of Florida College of Journalism and Communications."
   author = "Tyler Dukes"
+  images = ["images/card.jpg"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
