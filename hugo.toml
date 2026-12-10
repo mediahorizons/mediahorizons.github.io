@@ -42,6 +42,9 @@ theme = 'PaperMod'
   ShowFullTextinRSS = true
   DateFormat = "January 2, 2006"
   ShowRssButtonInSectionTermList = true
+  [params.assets]
+      theme_color = "#002657"
+      msapplication_TileColor = "#002657"
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
