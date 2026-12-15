@@ -2,6 +2,7 @@
 date = '2026-12-11'
 draft = false
 title = "How (maybe) to avoid the tech dependency trap"
+tags = ["local models"]
 description = "Local models are a promising option for tackling common journalism tasks without giving away our agency. That's my theory, anyway."
 summary = 'AI companies hate this one weird trick.'
 +++

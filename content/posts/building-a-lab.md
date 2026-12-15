@@ -3,6 +3,7 @@ date = '2026-12-09'
 draft = false
 title = "So I'm building a media lab..."
 author = "Tyler Dukes"
+tags = ["lab updates"]
 description = "Technology can improve our newsgathering. At the Media Horizons Lab, we're going to explore how — and share what we learn along the way."
 summary = "The goal: help local newsrooms anticipate and actively shape the many possible futures they face as technology shifts under all of us."
 +++

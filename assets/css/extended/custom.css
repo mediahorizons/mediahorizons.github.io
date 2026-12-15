@@ -29,3 +29,14 @@
 .md-content h2 {
   clear: both;
 }
+
+/* Formulas: shaded, centered box with an orange accent */
+.md-content p.formula {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05em;
+  padding: 1rem 1.25rem;
+  background: var(--code-bg);
+  border-left: 4px solid #FA4616;
+  border-radius: var(--radius);
+}
